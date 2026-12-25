@@ -19,7 +19,7 @@ Import this repository in Vercel, then in **Project → Settings → Environment
 
 | Variable | What it is |
 | --- | --- |
-| `ADMIN_PATH` | The secret admin address, at least 12 letters, digits, `-` or `_`. With `rama-stock-7k2m9q` the admin is at `https://<site>/rama-stock-7k2m9q`. Choose your own and tell no one. |
+| `ADMIN_PATH` | The secret admin address, at least 8 letters, digits, `-` or `_` (no `/`). With `rama-stock-7k2m9q` the admin is at `https://<site>/rama-stock-7k2m9q`. Choose your own and tell no one. |
 | `ADMIN_PASSWORD` | The admin password. |
 | `DATABASE_URL` | Set for you when you connect the database (next step). |
 

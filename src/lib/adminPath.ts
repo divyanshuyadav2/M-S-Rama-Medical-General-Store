@@ -4,12 +4,12 @@
  * Variables), so the path is never in this public repository. src/proxy.ts
  * serves the admin at that path and answers /admin with "page not found".
  *
- * ADMIN_PATH: at least 12 letters, digits, "-" or "_", e.g. "rama-stock-7k2m9q".
+ * ADMIN_PATH: at least 8 letters, digits, "-" or "_", e.g. "rama-stock-7k2m9q".
  * Without a valid ADMIN_PATH the admin cannot be opened at all.
  * The password (ADMIN_PASSWORD) still protects the page; the secret path only hides it.
  */
 
-const VALID = /^[A-Za-z0-9_-]{12,64}$/;
+const VALID = /^[A-Za-z0-9_-]{8,64}$/;
 
 /** The secret path without slashes, or null when ADMIN_PATH is missing or not valid. */
 export function adminPath(): string | null {
