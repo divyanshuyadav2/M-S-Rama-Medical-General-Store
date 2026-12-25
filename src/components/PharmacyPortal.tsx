@@ -16,19 +16,24 @@ import {
   CheckCircle2,
   Flag,
   Receipt,
+  Pill,
 } from "lucide-react";
-import { DRUG_LICENSES, STORE_PROFILE } from "@/data/storeData";
+import { DRUG_LICENSES, STORE_PROFILE, StockSnapshot } from "@/data/storeData";
 import { Locale, TRANSLATIONS } from "@/data/translations";
+import { StockInventorySection } from "./StockInventorySection";
 
-export function PharmacyPortal() {
+export function PharmacyPortal({ stock }: { stock: StockSnapshot }) {
   const [locale, setLocale] = useState<Locale>("en");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const t = TRANSLATIONS[locale];
   const isHi = locale === "hi";
+  // The medicine list appears once medicines are added in the admin.
+  const hasStock = stock.items.length > 0;
 
   const navItems = [
     { href: "#overview", label: t.navOverview },
+    ...(hasStock ? [{ href: "#stock", label: t.navStock }] : []),
     { href: "#licenses", label: t.navLicenses },
     { href: "#pharmacist", label: t.navPharmacist },
     { href: "#premises", label: t.navPremises },
@@ -214,6 +219,15 @@ export function PharmacyPortal() {
                 <MapPin className="h-4 w-4" />
                 <span>{t.directions}</span>
               </a>
+              {hasStock && (
+                <a
+                  href="#stock"
+                  className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold ring-1 ring-white/40 transition hover:bg-white/10"
+                >
+                  <Pill className="h-4 w-4" />
+                  <span>{t.navStock}</span>
+                </a>
+              )}
               <a
                 href="#licenses"
                 className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold ring-1 ring-white/40 transition hover:bg-white/10"
@@ -307,6 +321,8 @@ export function PharmacyPortal() {
             </a>
           </div>
         </div>
+
+        {hasStock && <StockInventorySection locale={locale} stock={stock} />}
 
         {/* Drug licences and registrations */}
         <section id="licenses" className="scroll-mt-24 py-12 sm:py-16">

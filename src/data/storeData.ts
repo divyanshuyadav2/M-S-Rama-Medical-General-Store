@@ -1,3 +1,54 @@
+export const STOCK_STATUSES = ["in_stock", "low_stock", "out_of_stock"] as const;
+export type StockStatus = (typeof STOCK_STATUSES)[number];
+
+export const SCHEDULE_TYPES = ["OTC", "H", "H1", "C/C1"] as const;
+export type ScheduleType = (typeof SCHEDULE_TYPES)[number];
+
+export const MEDICINE_CATEGORIES = [
+  "Antibiotics",
+  "Cardiac & BP",
+  "Diabetes Care",
+  "Pain & Fever",
+  "Gastrointestinal",
+  "Vitamins & Nutrition",
+  "Cold Chain / Insulin",
+  "Surgical & OTC",
+] as const;
+export type MedicineCategory = (typeof MEDICINE_CATEGORIES)[number];
+
+/** Bilingual label, e.g. a formatted date shown on the public site. */
+export interface BilingualText {
+  en: string;
+  hi: string;
+}
+
+/** Only brand name and quantity are always known; "" or null means not recorded. */
+export interface MedicineItem {
+  id: string;
+  brandName: string;
+  genericName: string;
+  manufacturer: string;
+  category: MedicineCategory | "";
+  packSize: string;
+  schedule: ScheduleType | "";
+  batchNo: string;
+  expiryDate: string;
+  /** Units (tablets, capsules, bottles…). */
+  quantity: number;
+  status: StockStatus;
+  mrp: number | null;
+  /** Per pack. */
+  purchaseRate: number | null;
+  saleRate: number | null;
+}
+
+/** Everything the public medicine list needs. */
+export interface StockSnapshot {
+  items: MedicineItem[];
+  lastUpdate: BilingualText;
+  nextUpdate: BilingualText;
+}
+
 export interface DrugLicense {
   id: string;
   formName: string;
@@ -21,6 +72,8 @@ export const STORE_PROFILE = {
   nameHi: "रामा मेडिकल एंड जनरल स्टोर्स",
   tagline: "Licensed Retail Pharmacy • Since 1989",
   taglineHi: "लाइसेंस प्राप्त रिटेल फार्मेसी • 1989 से",
+  /** Shows PTR (the purchase rate) on the public website. With false it is visible in the admin only. */
+  showPtrPublicly: true as boolean,
   /** As on the GST certificate (Form GST REG-06). */
   address: "B-38/1, Rathyatra Mahmoorganj Road, Mahmoorganj, Sigra, Varanasi, Uttar Pradesh - 221010",
   addressHi: "बी-38/1, रथयात्रा महमूरगंज रोड, महमूरगंज, सिगरा, वाराणसी, उत्तर प्रदेश - 221010",
