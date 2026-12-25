@@ -33,10 +33,10 @@ export function PharmacyPortal({ stock }: { stock: StockSnapshot }) {
 
   const navItems = [
     { href: "#overview", label: t.navOverview },
-    ...(hasStock ? [{ href: "#stock", label: t.navStock }] : []),
     { href: "#licenses", label: t.navLicenses },
     { href: "#pharmacist", label: t.navPharmacist },
     { href: "#premises", label: t.navPremises },
+    ...(hasStock ? [{ href: "#stock", label: t.navStock }] : []),
     { href: "#notice", label: t.navNotice },
   ];
 
@@ -322,8 +322,6 @@ export function PharmacyPortal({ stock }: { stock: StockSnapshot }) {
           </div>
         </div>
 
-        {hasStock && <StockInventorySection locale={locale} stock={stock} />}
-
         {/* Drug licences and registrations */}
         <section id="licenses" className="scroll-mt-24 py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -493,6 +491,8 @@ export function PharmacyPortal({ stock }: { stock: StockSnapshot }) {
             </div>
           </div>
         </section>
+
+        {hasStock && <StockInventorySection locale={locale} stock={stock} />}
 
         {/* Patient safety */}
         <section id="notice" className="scroll-mt-24 border-t border-slate-200/80 bg-white py-12">
